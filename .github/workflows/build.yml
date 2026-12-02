@@ -3,7 +3,8 @@ name: Sestavení
 on:
   push:
     branches: [main]
-    tags: ['v*']
+  release:
+    types: [published]
   pull_request:
   workflow_dispatch:
 
@@ -29,7 +30,7 @@ jobs:
     name: Instalátor ${{ matrix.name }}
     needs: test
     # Každý push na main sestaví instalátory jako „artefakty“ běhu (ke stažení v záložce Actions).
-    # Veřejné vydání v Releases vznikne jen pro značku v* (např. v3.0.1).
+    # Při zveřejnění vydání v Releases se instalátory přiloží k němu.
     if: github.event_name != 'pull_request'
     permissions:
       contents: write
@@ -65,7 +66,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           projectPath: app
-          tagName: ${{ startsWith(github.ref, 'refs/tags/v') && 'v__VERSION__' || '' }}
+          tagName: ${{ github.event_name == 'release' && github.event.release.tag_name || '' }}
           releaseName: Drive odkaz __VERSION__
           releaseBody: |
             **Mac:** stáhni `.dmg`, přetáhni aplikaci do Aplikací. Při prvním spuštění: Nastavení systému → Soukromí a zabezpečení → „Přesto otevřít“.
@@ -87,7 +88,7 @@ jobs:
   extension:
     name: Rozšíření prohlížeče
     needs: build
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'release'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -97,6 +98,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          VERSION=$(node -p "require('./app/src-tauri/tauri.conf.json').version")
           zip -r drive-odkaz-rozsireni.zip rozsireni
-          gh release upload "v$VERSION" drive-odkaz-rozsireni.zip --clobber
+          gh release upload "${{ github.event.release.tag_name }}" drive-odkaz-rozsireni.zip --clobber --repo "${{ github.repository }}"

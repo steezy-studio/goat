@@ -78,6 +78,6 @@ skripty/        starší verze 2.x bez aplikace (zsh / PowerShell)
 
 - Testy: `cd app/src-tauri && cargo test`. Testují převod odkazů na napodobené databázi Drive.
 - Lokální spuštění: `cd app && npm install && npm run tauri dev`.
-- **Vydání nové verze:** zvyš verzi v `app/src-tauri/tauri.conf.json` (a v `Cargo.toml`) a pushni značku, např. `git tag v3.0.1 && git push --tags`. GitHub Actions sestaví instalátory pro Mac i Windows a přidá je do Releases. Sestavení se dá spustit i ručně v záložce Actions.
+- **Vydání nové verze:** zvyš verzi v `app/src-tauri/tauri.conf.json` (a v `Cargo.toml`), pushni na `main` a na GitHubu vytvoř nové vydání (Releases → Draft a new release → značka např. `v3.0.1` → Publish). GitHub Actions pak sestaví instalátory pro Mac i Windows a přiloží je k vydání. Každý push na `main` navíc sestaví instalátory jako artefakty ke stažení v záložce Actions.
 
 Aplikace čte nezdokumentovanou databázi Drive for desktop (`DriveFS/<účet>/metadata_sqlite_db`, tabulky `items` a `stable_parents`). Pokud ji Google v některé aktualizaci změní, bude potřeba upravit `app/src-tauri/src/resolve.rs`.
