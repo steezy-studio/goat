@@ -1,6 +1,6 @@
-# Drive odkaz
+# GOAT
 
-Malá aplikace v liště, která odkaz na Google Drive otevře přímo ve **Finderu** nebo v **Průzkumníku**. Funguje to podobně jako „Zobrazit ve Finderu“ u Dropboxu.
+**GOAT** je malá aplikace v liště, která odkaz na Google Drive otevře přímo ve **Finderu** nebo v **Průzkumníku**. Funguje to podobně jako „Zobrazit ve Finderu“ u Dropboxu.
 
 - Klikneš na ikonu v liště nebo stiskneš zkratku a uprostřed obrazovky se objeví okno s řádkem pro odkaz.
 - Pod odkazem hned uvidíš, kde soubor na disku je, třeba `Můj disk › Klienti › Ajala › Nabídka.pdf`.
@@ -23,18 +23,21 @@ Aplikace potřebuje nainstalovaný a přihlášený **Google Drive for desktop**
 Nejnovější verze je v sekci **[Releases](../../releases/latest)**.
 
 ### Mac
-1. Stáhni `Drive.odkaz_…_universal.dmg`, otevři ho a přetáhni aplikaci do **Aplikací**.
+1. Stáhni `GOAT_…_universal.dmg`, otevři ho a přetáhni aplikaci do **Aplikací**.
 2. Aplikace není podepsaná u Applu, takže ji macOS napoprvé zablokuje. Spusť ji jednou, pak otevři **Nastavení systému → Soukromí a zabezpečení** a klikni na **Přesto otevřít**.
    Pokud macOS hlásí, že je aplikace „poškozená“, spusť v Terminálu:
-   `xattr -cr "/Applications/Drive odkaz.app"`
+   `xattr -cr "/Applications/GOAT.app"`
 3. Při prvním otevření souboru se macOS zeptá na přístup ke složce Google Drive. Povol ho.
 
+### Přechod z verze 3.0 (Drive odkaz)
+Aplikace se od verze 3.1 jmenuje GOAT. Starou aplikaci „Drive odkaz“ odinstaluj: na Macu ji smaž z Aplikací, na Windows v Nastavení → Aplikace. Nastavení zkratek zůstane zachované. Rozšíření prohlížeče stačí znovu načíst (tlačítko ↻ na stránce s rozšířeními).
+
 ### Windows
-1. Stáhni `Drive.odkaz_…_x64-setup.exe` a spusť ho. Pokud se objeví SmartScreen, zvol Další informace → Přesto spustit.
+1. Stáhni `GOAT_…_x64-setup.exe` a spusť ho. Pokud se objeví SmartScreen, zvol Další informace → Přesto spustit.
 2. Pokud máš starší skriptovou verzi (2.x), odinstaluj ji přes `Odinstalovat.cmd`, jinak by se zkratka Ctrl+Alt+Shift+D spouštěla dvakrát.
 
 ### Rozšíření do prohlížeče (pravý klik)
-1. Z Releases stáhni `drive-odkaz-rozsireni.zip` a rozbal ho do složky, kterou nebudeš mazat (třeba do Dokumentů).
+1. Z Releases stáhni `goat-rozsireni.zip` a rozbal ho do složky, kterou nebudeš mazat (třeba do Dokumentů).
 2. Otevři `chrome://extensions` (Edge: `edge://extensions`, Arc: `arc://extensions`) a zapni **Režim pro vývojáře**.
 3. Klikni na **Načíst rozbalené** a vyber rozbalenou složku `rozsireni`.
 
@@ -43,15 +46,15 @@ Propojení s aplikací se nastaví samo, když aplikace aspoň jednou běží. P
 ### Mac: pravý klik kdekoli (Služby)
 V aplikaci **Zkratky**:
 
-1. Vytvoř novou zkratku „Drive odkaz“.
+1. Vytvoř novou zkratku „GOAT“.
 2. Přidej do ní akci **Spustit skript shellu** a vlož:
    ```
-   "/Applications/Drive odkaz.app/Contents/MacOS/drive-odkaz" --reveal "$1"
+   "/Applications/GOAT.app/Contents/MacOS/goat" --reveal "$1"
    ```
    U „Předat vstup“ zvol **jako argumenty**.
 3. V podrobnostech zkratky zapni **Použít jako rychlou akci → Nabídka Služby**. Jako vstup nastav URL adresy a text.
 
-Pak stačí označit odkaz, kliknout pravým tlačítkem a zvolit **Služby → Drive odkaz**.
+Pak stačí označit odkaz, kliknout pravým tlačítkem a zvolit **Služby → GOAT**.
 
 ## Co se stane v jednotlivých situacích
 

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Drive odkaz",
-  "version": "3.0",
-  "description": "Pravým klikem na odkaz Google Drive ukáže soubor ve Finderu nebo v Průzkumníku.",
+  "name": "GOAT",
+  "version": "3.1",
+  "description": "Pravým klikem na odkaz Google Drive ukáže soubor ve Finderu nebo v Průzkumníku (aplikace GOAT).",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoajAYVNRVoLEdxBqMZWzy7e6YUmMA1lhFG+SkxqAAMJE0eLuqfc4ZjYzd3n9QIpXkt0dYFqKvvwaSaW+fRs0lOR692yUDqc8mekBSLPg6zSv+6X35RSaTckt/CCQQ+HEjQbp1TmebrOY504DXsSVFZMICbbLgHABMNA7n8Pg6YYB9QJZ2xeEb+hnhAMAW/1fmNKCk57lTDD5aE6LNyguQM1oKTN1NtFXsAV+aqwNt8sRorpMRw7Zr+T63WEiuPV17istW1HyeKkVT2Xi5atWdsyO3QNM77RwsfHcmtTUcao3pIXq/2DQYyTF1CUtB52OOg+wwAeu+xfTQLHIIAYWTwIDAQAB",
   "permissions": [
     "contextMenus",

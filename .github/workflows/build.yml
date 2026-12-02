@@ -72,11 +72,11 @@ jobs:
         with:
           projectPath: app
           tagName: ${{ github.event.release.tag_name || inputs.tag || '' }}
-          releaseName: Drive odkaz __VERSION__
+          releaseName: GOAT __VERSION__
           releaseBody: |
             **Mac:** stáhni `.dmg`, přetáhni aplikaci do Aplikací. Při prvním spuštění: Nastavení systému → Soukromí a zabezpečení → „Přesto otevřít“.
             **Windows:** stáhni `-setup.exe` a spusť. Pokud se objeví SmartScreen: Další informace → Přesto spustit.
-            **Pravý klik v prohlížeči:** stáhni `drive-odkaz-rozsireni.zip`, rozbal do trvalé složky a v `chrome://extensions` → Režim pro vývojáře → Načíst rozbalené.
+            **Pravý klik v prohlížeči:** stáhni `goat-rozsireni.zip`, rozbal do trvalé složky a v `chrome://extensions` → Režim pro vývojáře → Načíst rozbalené.
             Podrobnosti v README.
           releaseDraft: false
           prerelease: false
@@ -84,7 +84,7 @@ jobs:
       - name: Uložit instalátor k běhu
         uses: actions/upload-artifact@v4
         with:
-          name: drive-odkaz-${{ matrix.name }}
+          name: goat-${{ matrix.name }}
           path: |
             app/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
             app/src-tauri/target/release/bundle/nsis/*.exe
@@ -103,5 +103,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          zip -r drive-odkaz-rozsireni.zip rozsireni
-          gh release upload "${{ github.event.release.tag_name || inputs.tag }}" drive-odkaz-rozsireni.zip --clobber --repo "${{ github.repository }}"
+          zip -r goat-rozsireni.zip rozsireni
+          gh release upload "${{ github.event.release.tag_name || inputs.tag }}" goat-rozsireni.zip --clobber --repo "${{ github.repository }}"

@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Drive odkaz",
-  "version": "3.0.0",
-  "mainBinaryName": "drive-odkaz",
+  "productName": "GOAT",
+  "version": "3.1.0",
+  "mainBinaryName": "goat",
   "identifier": "studio.steezy.driveodkaz",
   "build": {
     "frontendDist": "../ui"
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Drive odkaz",
+        "title": "GOAT",
         "url": "index.html",
         "width": 688,
         "height": 160,

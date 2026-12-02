@@ -1,4 +1,4 @@
-//! Drive odkaz – aplikace v liště.
+//! GOAT – otevírá odkazy na Google Drive ve Finderu / Průzkumníku. Aplikace v liště.
 
 pub mod bridge;
 pub mod platform;
@@ -280,14 +280,14 @@ pub fn run() {
             let handle = app.handle().clone();
 
             // Lišta
-            let open_i = MenuItem::with_id(app, "open", "Otevřít Drive odkaz", true, None::<&str>)?;
+            let open_i = MenuItem::with_id(app, "open", "Otevřít GOAT", true, None::<&str>)?;
             let settings_i = MenuItem::with_id(app, "settings", "Nastavení…", true, None::<&str>)?;
             let sep = PredefinedMenuItem::separator(app)?;
             let quit_i = MenuItem::with_id(app, "quit", "Ukončit", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&open_i, &settings_i, &sep, &quit_i])?;
             let tray = TrayIconBuilder::with_id("main")
                 .icon(tray_icon())
-                .tooltip("Drive odkaz")
+                .tooltip("GOAT")
                 .menu(&menu)
                 .show_menu_on_left_click(false)
                 .on_menu_event(|app, event| match event.id.as_ref() {

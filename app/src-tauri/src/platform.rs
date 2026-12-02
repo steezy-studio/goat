@@ -62,7 +62,7 @@ pub fn notify(message: &str) {
         let _ = Command::new("/usr/bin/osascript")
             .args([
                 "-e", "on run argv",
-                "-e", "display notification (item 1 of argv) with title \"Drive odkaz\"",
+                "-e", "display notification (item 1 of argv) with title \"GOAT\"",
                 "-e", "end run",
                 "--",
             ])
@@ -75,7 +75,7 @@ pub fn notify(message: &str) {
     }
     #[cfg(not(any(target_os = "macos", windows)))]
     {
-        eprintln!("Drive odkaz: {message}");
+        eprintln!("GOAT: {message}");
     }
 }
 
@@ -115,7 +115,7 @@ mod win {
             MessageBoxW(
                 None,
                 &HSTRING::from(text),
-                &HSTRING::from("Drive odkaz"),
+                &HSTRING::from("GOAT"),
                 MB_OK | MB_ICONINFORMATION | MB_TOPMOST | MB_SETFOREGROUND,
             );
         }

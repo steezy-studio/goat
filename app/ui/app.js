@@ -1,4 +1,4 @@
-// Drive odkaz – logika okna
+// GOAT – logika okna
 const invoke = (cmd, args) => window.__TAURI__.core.invoke(cmd, args);
 const listen = (ev, cb) => window.__TAURI__.event.listen(ev, cb);
 

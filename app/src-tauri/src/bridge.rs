@@ -81,7 +81,7 @@ pub fn register_native_host() {
     let Ok(exe) = std::env::current_exe() else { return };
     let manifest = serde_json::json!({
         "name": HOST_NAME,
-        "description": "Drive odkaz",
+        "description": "GOAT",
         "path": exe.to_string_lossy(),
         "type": "stdio",
         "allowed_origins": [format!("chrome-extension://{EXTENSION_ID}/")],

@@ -1,4 +1,4 @@
-/* Drive odkaz – okno ve stylu rychlého zadání */
+/* GOAT – okno ve stylu rychlého zadání */
 
 :root {
   --margin: 20px;            /* prostor pro stín kolem karty */
@@ -78,8 +78,8 @@ svg { display: block; }
 }
 
 .bar-icon {
-  width: 20px; height: 20px; flex: none;
-  fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linejoin: round;
+  width: 22px; height: 22px; flex: none;
+  fill: var(--muted);
 }
 
 #link {

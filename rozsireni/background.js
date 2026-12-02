@@ -1,6 +1,6 @@
-// Drive odkaz – rozšíření prohlížeče
+// GOAT – rozšíření prohlížeče
 // Přidá do nabídky pravého tlačítka na odkazech Google Drive položku
-// „Zobrazit ve Finderu / v Průzkumníku“ a předá odkaz programu Drive odkaz
+// „Zobrazit ve Finderu / v Průzkumníku“ a předá odkaz aplikaci GOAT
 // v počítači (přes native messaging).
 
 const HOST = 'studio.steezy.drive_odkaz';
@@ -61,8 +61,8 @@ function reveal(url) {
   chrome.runtime.sendNativeMessage(HOST, { url }, () => {
     const err = chrome.runtime.lastError;
     if (err) {
-      console.warn('Drive odkaz:', err.message);
-      flag('!', 'Drive odkaz není v počítači nainstalovaný (nebo se nepodařilo ho spustit): ' + err.message);
+      console.warn('GOAT:', err.message);
+      flag('!', 'Aplikace GOAT není v počítači nainstalovaná nebo neběží: ' + err.message);
     } else {
       flag('', 'Zobrazit tento soubor z Google Drive na disku');
     }
