@@ -1,78 +1,90 @@
-# GOAT
+# 🐐 GOAT
+**Google Open Access Tool**
 
-**GOAT** je malá aplikace v liště, která odkaz na Google Drive otevře přímo ve **Finderu** nebo v **Průzkumníku**. Funguje to podobně jako „Zobrazit ve Finderu“ u Dropboxu.
+Stop opening Google Drive links in slow browser tabs. **GOAT** takes a Google Drive link and opens the file or folder it points to directly in **Finder** (macOS) or **File Explorer** (Windows), right inside your local Google Drive.
 
-- Klikneš na ikonu v liště nebo stiskneš zkratku a uprostřed obrazovky se objeví okno s řádkem pro odkaz.
-- Pod odkazem hned uvidíš, kde soubor na disku je, třeba `Můj disk › Klienti › Ajala › Nabídka.pdf`.
-- Enter nebo **Otevřít umístění** otevře složku a soubor v ní označí.
-- Pokud je ve schránce odkaz na Drive, okno ho rovnou předvyplní.
-- V **nastavení** (ozubené kolo) si nastavíš dvě klávesové zkratky: jednu pro otevření okna a druhou, která rovnou otevře umístění odkazu ze schránky. Zapneš tam taky spouštění po přihlášení.
-- **Pravý klik na odkaz** v Chrome, Edgi, Brave nebo Arcu přidá položku „Zobrazit ve Finderu / v Průzkumníku“. Na Macu se GOAT sám přidá i do nabídky Služby, takže pravý klik funguje i v Safari a dalších aplikacích.
+---
 
-Výchozí zkratky:
+## ✨ Why GOAT?
 
-| | Mac | Windows |
+Clicking a Google Drive link in Slack, Notion or an email usually takes you through a sluggish web interface, even when Google Drive is already on your computer.
+
+GOAT connects those web links to your local file system:
+
+* **Instant native access:** opens folders, and highlights files, directly in Finder or File Explorer.
+* **Zero browser bloat:** no more waiting for heavy web previews just to find out where a file lives.
+* **See the path before you open it:** paste a link and GOAT shows its location, e.g. `My Drive › Clients › Ajala › Quote.pdf`.
+* **Works offline, no sign-in:** reads the local data of Google Drive for desktop. No Google account access or API keys needed.
+* **Lightweight and quiet:** a ~3–7 MB app that sits in your menu bar or system tray.
+
+## 🚀 How to use it
+
+| | |
+|---|---|
+| **Quick window** | Click the goat in the menu bar / tray, or press the shortcut. If a Drive link is in your clipboard, it's already filled in. Press Enter to open it. |
+| **Straight from the clipboard** | Copy a link and press the second shortcut. The folder opens with no window at all. |
+| **Right-click in the browser** | Right-click a Drive link in Chrome, Edge, Brave or Arc → *Zobrazit ve Finderu / v Průzkumníku* (Show in Finder / Explorer). |
+| **Right-click anywhere on Mac** | Select or right-click a link in any app (Safari, Slack, Mail…) → *Services → GOAT: Zobrazit ve Finderu*. |
+
+Default shortcuts. You can change both in Settings (⚙):
+
+| | macOS | Windows |
 |---|---|---|
-| Otevřít okno | ⌃⌥⌘ Mezerník | Ctrl+Alt+Shift+Mezerník |
-| Otevřít umístění ze schránky | ⌃⌥⌘D | Ctrl+Alt+Shift+D |
+| Open the GOAT window | ⌃⌥⌘ Space | Ctrl+Alt+Shift+Space |
+| Open the clipboard link directly | ⌃⌥⌘ D | Ctrl+Alt+Shift+D |
 
-Aplikace potřebuje nainstalovaný a přihlášený **Google Drive for desktop**. Odkaz převádí na cestu přes jeho lokální databázi, takže funguje offline a bez přihlašování.
+What GOAT handles:
 
-## Instalace
+- Files, folders, Google Docs/Sheets/Slides (`.gdoc`, `.gsheet`, `.gslides`), Shared drives
+- Links wrapped by Gmail (`google.com/url?q=…`)
+- Files that are only *Shared with me* or in the trash. GOAT tells you why they can't be opened.
+- If the exact file can't be found on disk, GOAT opens the closest existing folder.
 
-Nejnovější verze je v sekci **[Releases](../../releases/latest)**.
+> The app interface is in Czech: it was built for the [Steezy Studio](https://steezy.studio) team.
 
-### Mac
-1. Stáhni `GOAT_…_universal.dmg`, otevři ho a přetáhni aplikaci do **Aplikací**.
-2. Aplikace není podepsaná u Applu, takže ji macOS napoprvé zablokuje. Spusť ji jednou, pak otevři **Nastavení systému → Soukromí a zabezpečení** a klikni na **Přesto otevřít**.
-   Pokud macOS hlásí, že je aplikace „poškozená“, spusť v Terminálu:
-   `xattr -cr "/Applications/GOAT.app"`
-3. Při prvním otevření souboru se macOS zeptá na přístup ke složce Google Drive. Povol ho.
+## 📦 Installation
 
-### Přechod z verze 3.0 (Drive odkaz)
-Aplikace se od verze 3.1 jmenuje GOAT. Starou aplikaci „Drive odkaz“ odinstaluj: na Macu ji smaž z Aplikací, na Windows v Nastavení → Aplikace. Nastavení zkratek zůstane zachované. Rozšíření prohlížeče stačí znovu načíst (tlačítko ↻ na stránce s rozšířeními).
+Requires **[Google Drive for desktop](https://www.google.com/drive/download/)**, installed and signed in.
+
+Download the latest version from **[Releases](../../releases/latest)**.
+
+### macOS
+1. Download `GOAT_…_universal.dmg` (Apple Silicon and Intel) and drag **GOAT** to Applications.
+2. The app isn't notarized by Apple, so macOS blocks it the first time. Open it once, then go to **System Settings → Privacy & Security → Open Anyway**.
+   If macOS says the app is "damaged", run `xattr -cr /Applications/GOAT.app` in Terminal.
+3. Allow access to the Google Drive folder when macOS asks.
 
 ### Windows
-1. Stáhni `GOAT_…_x64-setup.exe` a spusť ho. Pokud se objeví SmartScreen, zvol Další informace → Přesto spustit.
-2. Pokud máš starší skriptovou verzi (2.x), odinstaluj ji přes `Odinstalovat.cmd`, jinak by se zkratka Ctrl+Alt+Shift+D spouštěla dvakrát.
+1. Download `GOAT_…_x64-setup.exe` and run it. If SmartScreen appears: *More info → Run anyway*.
+2. Upgrading from *Drive odkaz* (3.0 or the 2.x scripts)? Uninstall it first. Your shortcut settings are kept.
 
-### Rozšíření do prohlížeče (pravý klik)
-1. Z Releases stáhni `goat-rozsireni.zip` a rozbal ho do složky, kterou nebudeš mazat (třeba do Dokumentů).
-2. Otevři `chrome://extensions` (Edge: `edge://extensions`, Arc: `arc://extensions`) a zapni **Režim pro vývojáře**.
-3. Klikni na **Načíst rozbalené** a vyber rozbalenou složku `rozsireni`.
+### Browser extension (right-click on links)
+1. Download `goat-rozsireni.zip` from Releases and unzip it somewhere permanent.
+2. Open `chrome://extensions` (Edge: `edge://extensions`, Arc: `arc://extensions`) and turn on **Developer mode**.
+3. Click **Load unpacked** and pick the unzipped `rozsireni` folder.
 
-Propojení s aplikací se nastaví samo, když aplikace aspoň jednou běží. Pokud se na ikoně rozšíření objeví červený vykřičník, spusť aplikaci a restartuj prohlížeč.
+GOAT connects to the extension automatically once the app has run at least once. A red "!" on the extension icon means the app isn't installed or running.
 
-### Mac: pravý klik kdekoli (Služby)
-GOAT se při instalaci sám přidá do nabídky **Služby**. V libovolné aplikaci (Safari, Slack, Mail, Poznámky…) označ odkaz nebo na něj klikni pravým tlačítkem a zvol **Služby → GOAT: Zobrazit ve Finderu**. V Safari funguje pravý klik přímo na odkaz.
+## 🛠 How it works
 
-Pokud se položka po instalaci neukáže, spusť GOAT jednou ručně, případně ji zapni v **Nastavení systému → Klávesnice → Klávesové zkratky → Služby → Text**. Tam jí můžeš přiřadit i vlastní klávesovou zkratku.
+Every Drive link contains the file's ID. GOAT looks that ID up in the local metadata database of Google Drive for desktop (`DriveFS/<account>/metadata_sqlite_db`). It walks the parent folders up to My Drive or a Shared drive, then finds that path on the mounted drive (`~/Library/CloudStorage/GoogleDrive-…` on macOS, the `G:` drive on Windows). Folder names are matched against the real disk, so localized root names such as *My Drive* / *Můj disk* work without any configuration.
 
-## Co se stane v jednotlivých situacích
+This database format is not officially documented. If a future Drive for desktop update changes it, `app/src-tauri/src/resolve.rs` will need an update.
 
-| Situace | Výsledek |
-|---|---|
-| Soubor | Otevře se složka a soubor je v ní označený. |
-| Složka | Otevře se přímo ta složka. |
-| Google Dokument, Tabulka nebo Prezentace | Označí se zástupný soubor `.gdoc`, `.gsheet` nebo `.gslides`. |
-| Sdílený disk | Funguje stejně jako v Mém disku. |
-| Odkaz z Gmailu (`google.com/url?q=…`) | Rozbalí se a funguje normálně. |
-| Jen „Sdíleno se mnou“ | Na disku není, okno to napíše. Přidej si ho zástupcem do Mého disku. |
-| V koši | Okno to napíše. |
-| Soubor se nenajde přesně | Otevře se nejbližší složka, která existuje. |
-
-## Pro vývojáře
+## 👩‍💻 Development
 
 ```
-app/            aplikace (Tauri 2: Rust + HTML/CSS/JS)
-  src-tauri/    Rust – převod odkazu na cestu, lišta, zkratky, most pro prohlížeč
-  ui/           okno (index.html, style.css, app.js)
-rozsireni/      rozšíření pro Chrome/Edge/Brave/Arc
-skripty/        starší verze 2.x bez aplikace (zsh / PowerShell)
+app/            the app (Tauri 2: Rust + HTML/CSS/JS)
+  src-tauri/    Rust: link → path, tray, shortcuts, browser bridge, macOS Services
+  ui/           the window (index.html, style.css, app.js)
+rozsireni/      Chromium extension (Chrome, Edge, Brave, Arc)
+skripty/        legacy 2.x version without the app (zsh / PowerShell)
 ```
 
-- Testy: `cd app/src-tauri && cargo test`. Testují převod odkazů na napodobené databázi Drive.
-- Lokální spuštění: `cd app && npm install && npm run tauri dev`.
-- **Vydání nové verze:** zvyš verzi v `app/src-tauri/tauri.conf.json` (a v `Cargo.toml`), pushni na `main` a na GitHubu vytvoř nové vydání (Releases → Draft a new release → značka např. `v3.2.1` → Publish). Sestavení se po zveřejnění spustí samo, někdy až po několika minutách. Instalátory pro Mac i Windows a rozšíření se za asi 15–20 minut přiloží k vydání. Kdyby se nespustilo, v Actions → Sestavení → **Run workflow** zadej stejnou značku. Každý push na `main` navíc sestaví instalátory jako artefakty ke stažení v záložce Actions.
+- **Tests:** `cd app/src-tauri && cargo test`. Link resolution is tested against a mock Drive database.
+- **Run locally:** `cd app && npm install && npm run tauri dev`
+- **Release:** bump the version in `app/src-tauri/tauri.conf.json` and `Cargo.toml`, push to `main`, then publish a new GitHub release with a tag like `v3.2.1`. GitHub Actions builds the macOS and Windows installers and attaches them to the release in about 15–20 minutes. If the build doesn't start, run *Actions → Sestavení → Run workflow* with the same tag. Every push to `main` also builds installers as downloadable workflow artifacts.
 
-Aplikace čte nezdokumentovanou databázi Drive for desktop (`DriveFS/<účet>/metadata_sqlite_db`, tabulky `items` a `stable_parents`). Pokud ji Google v některé aktualizaci změní, bude potřeba upravit `app/src-tauri/src/resolve.rs`.
+---
+
+Made with 🐐 by [Steezy Studio](https://steezy.studio).
