@@ -1,0 +1,83 @@
+# Drive odkaz
+
+Malá aplikace v liště, která odkaz na Google Drive otevře přímo ve **Finderu** nebo v **Průzkumníku**. Funguje to podobně jako „Zobrazit ve Finderu“ u Dropboxu.
+
+- Klikneš na ikonu v liště nebo stiskneš zkratku a uprostřed obrazovky se objeví okno s řádkem pro odkaz.
+- Pod odkazem hned uvidíš, kde soubor na disku je, třeba `Můj disk › Klienti › Ajala › Nabídka.pdf`.
+- Enter nebo **Otevřít umístění** otevře složku a soubor v ní označí.
+- Pokud je ve schránce odkaz na Drive, okno ho rovnou předvyplní.
+- V **nastavení** (ozubené kolo) si nastavíš dvě klávesové zkratky: jednu pro otevření okna a druhou, která rovnou otevře umístění odkazu ze schránky. Zapneš tam taky spouštění po přihlášení.
+- **Pravý klik na odkaz** v Chrome, Edgi, Brave nebo Arcu přidá položku „Zobrazit ve Finderu / v Průzkumníku“. Na Macu to jde i přes Služby v libovolné aplikaci.
+
+Výchozí zkratky:
+
+| | Mac | Windows |
+|---|---|---|
+| Otevřít okno | ⌃⌥⌘ Mezerník | Ctrl+Alt+Shift+Mezerník |
+| Otevřít umístění ze schránky | ⌃⌥⌘D | Ctrl+Alt+Shift+D |
+
+Aplikace potřebuje nainstalovaný a přihlášený **Google Drive for desktop**. Odkaz převádí na cestu přes jeho lokální databázi, takže funguje offline a bez přihlašování.
+
+## Instalace
+
+Nejnovější verze je v sekci **[Releases](../../releases/latest)**.
+
+### Mac
+1. Stáhni `Drive.odkaz_…_universal.dmg`, otevři ho a přetáhni aplikaci do **Aplikací**.
+2. Aplikace není podepsaná u Applu, takže ji macOS napoprvé zablokuje. Spusť ji jednou, pak otevři **Nastavení systému → Soukromí a zabezpečení** a klikni na **Přesto otevřít**.
+   Pokud macOS hlásí, že je aplikace „poškozená“, spusť v Terminálu:
+   `xattr -cr "/Applications/Drive odkaz.app"`
+3. Při prvním otevření souboru se macOS zeptá na přístup ke složce Google Drive. Povol ho.
+
+### Windows
+1. Stáhni `Drive.odkaz_…_x64-setup.exe` a spusť ho. Pokud se objeví SmartScreen, zvol Další informace → Přesto spustit.
+2. Pokud máš starší skriptovou verzi (2.x), odinstaluj ji přes `Odinstalovat.cmd`, jinak by se zkratka Ctrl+Alt+Shift+D spouštěla dvakrát.
+
+### Rozšíření do prohlížeče (pravý klik)
+1. Z Releases stáhni `drive-odkaz-rozsireni.zip` a rozbal ho do složky, kterou nebudeš mazat (třeba do Dokumentů).
+2. Otevři `chrome://extensions` (Edge: `edge://extensions`, Arc: `arc://extensions`) a zapni **Režim pro vývojáře**.
+3. Klikni na **Načíst rozbalené** a vyber rozbalenou složku `rozsireni`.
+
+Propojení s aplikací se nastaví samo, když aplikace aspoň jednou běží. Pokud se na ikoně rozšíření objeví červený vykřičník, spusť aplikaci a restartuj prohlížeč.
+
+### Mac: pravý klik kdekoli (Služby)
+V aplikaci **Zkratky**:
+
+1. Vytvoř novou zkratku „Drive odkaz“.
+2. Přidej do ní akci **Spustit skript shellu** a vlož:
+   ```
+   "/Applications/Drive odkaz.app/Contents/MacOS/drive-odkaz" --reveal "$1"
+   ```
+   U „Předat vstup“ zvol **jako argumenty**.
+3. V podrobnostech zkratky zapni **Použít jako rychlou akci → Nabídka Služby**. Jako vstup nastav URL adresy a text.
+
+Pak stačí označit odkaz, kliknout pravým tlačítkem a zvolit **Služby → Drive odkaz**.
+
+## Co se stane v jednotlivých situacích
+
+| Situace | Výsledek |
+|---|---|
+| Soubor | Otevře se složka a soubor je v ní označený. |
+| Složka | Otevře se přímo ta složka. |
+| Google Dokument, Tabulka nebo Prezentace | Označí se zástupný soubor `.gdoc`, `.gsheet` nebo `.gslides`. |
+| Sdílený disk | Funguje stejně jako v Mém disku. |
+| Odkaz z Gmailu (`google.com/url?q=…`) | Rozbalí se a funguje normálně. |
+| Jen „Sdíleno se mnou“ | Na disku není, okno to napíše. Přidej si ho zástupcem do Mého disku. |
+| V koši | Okno to napíše. |
+| Soubor se nenajde přesně | Otevře se nejbližší složka, která existuje. |
+
+## Pro vývojáře
+
+```
+app/            aplikace (Tauri 2: Rust + HTML/CSS/JS)
+  src-tauri/    Rust – převod odkazu na cestu, lišta, zkratky, most pro prohlížeč
+  ui/           okno (index.html, style.css, app.js)
+rozsireni/      rozšíření pro Chrome/Edge/Brave/Arc
+skripty/        starší verze 2.x bez aplikace (zsh / PowerShell)
+```
+
+- Testy: `cd app/src-tauri && cargo test`. Testují převod odkazů na napodobené databázi Drive.
+- Lokální spuštění: `cd app && npm install && npm run tauri dev`.
+- **Vydání nové verze:** zvyš verzi v `app/src-tauri/tauri.conf.json` (a v `Cargo.toml`) a pushni značku, např. `git tag v3.0.1 && git push --tags`. GitHub Actions sestaví instalátory pro Mac i Windows a přidá je do Releases. Sestavení se dá spustit i ručně v záložce Actions.
+
+Aplikace čte nezdokumentovanou databázi Drive for desktop (`DriveFS/<účet>/metadata_sqlite_db`, tabulky `items` a `stable_parents`). Pokud ji Google v některé aktualizaci změní, bude potřeba upravit `app/src-tauri/src/resolve.rs`.

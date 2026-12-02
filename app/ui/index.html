@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Drive odkaz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card" id="card">
+
+    <!-- Hlavní pohled -->
+    <section class="view" id="view-main">
+      <div class="bar">
+        <svg class="bar-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3.5 7.5a2 2 0 0 1 2-2h3.6l1.8 1.9h7.6a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" />
+        </svg>
+        <input id="link" type="text" placeholder="Vlož odkaz na Google Drive…"
+               spellcheck="false" autocomplete="off" autocapitalize="off" />
+        <button class="btn-primary" id="open" disabled>
+          <span id="open-label">Otevřít umístění</span>
+          <kbd>↵</kbd>
+        </button>
+        <button class="btn-icon" id="gear" title="Nastavení" aria-label="Nastavení">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" />
+            <path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l1.7-1.3-1.8-3.1-2 .8a7.4 7.4 0 0 0-2.6-1.5L14.4 3h-3.6l-.3 2.4a7.4 7.4 0 0 0-2.6 1.5l-2-.8-1.8 3.1 1.7 1.3a7.6 7.6 0 0 0 0 3l-1.7 1.3 1.8 3.1 2-.8a7.4 7.4 0 0 0 2.6 1.5l.3 2.4h3.6l.3-2.4a7.4 7.4 0 0 0 2.6-1.5l2 .8 1.8-3.1z" />
+          </svg>
+        </button>
+      </div>
+      <div class="preview" id="preview" data-state="idle">
+        <span class="dot"></span>
+        <div class="preview-body">
+          <div class="crumbs" id="crumbs"></div>
+          <div class="message" id="message">Vlož odkaz a uvidíš, kde je soubor na disku.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nastavení -->
+    <section class="view hidden" id="view-settings">
+      <header class="settings-head">
+        <button class="btn-icon" id="back" title="Zpět" aria-label="Zpět">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" /></svg>
+        </button>
+        <h1>Nastavení</h1>
+      </header>
+
+      <div class="rows">
+        <div class="row">
+          <div class="row-text">
+            <div class="row-title">Otevřít okno</div>
+            <div class="row-desc">Zobrazí tohle okno s řádkem pro odkaz.</div>
+          </div>
+          <div class="recorder" data-key="hotkeyWindow" tabindex="0" role="button"></div>
+        </div>
+        <div class="row">
+          <div class="row-text">
+            <div class="row-title">Otevřít umístění ze schránky</div>
+            <div class="row-desc">Zkopíruj odkaz a zkratkou ho rovnou otevři, bez okna.</div>
+          </div>
+          <div class="recorder" data-key="hotkeyReveal" tabindex="0" role="button"></div>
+        </div>
+        <label class="row">
+          <div class="row-text">
+            <div class="row-title">Spouštět po přihlášení</div>
+            <div class="row-desc">Aby zkratky fungovaly hned po zapnutí počítače.</div>
+          </div>
+          <input type="checkbox" class="switch" id="autostart" />
+        </label>
+        <label class="row">
+          <div class="row-text">
+            <div class="row-title">Předvyplnit odkaz ze schránky</div>
+            <div class="row-desc">Když je ve schránce odkaz na Drive, objeví se v řádku sám.</div>
+          </div>
+          <input type="checkbox" class="switch" id="prefill" />
+        </label>
+      </div>
+
+      <footer class="settings-foot">
+        <span class="errors" id="errors"></span>
+        <span class="version">Drive odkaz 3.0 · Steezy Studio</span>
+      </footer>
+    </section>
+
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

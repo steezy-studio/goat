@@ -1,0 +1,296 @@
+/* Drive odkaz – okno ve stylu rychlého zadání */
+
+:root {
+  --margin: 20px;            /* prostor pro stín kolem karty */
+  --radius: 16px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+
+  --bg: #fbfaf8;
+  --bg-hover: #f1efeb;
+  --line: rgba(20, 18, 14, 0.08);
+  --text: #1d1c1a;
+  --muted: #8a867f;
+  --faint: #b6b2aa;
+  --primary-bg: #1d1c1a;
+  --primary-text: #fbfaf8;
+  --accent: #ffc23d;         /* žlutá z ikony */
+  --ok: #2f9e5b;
+  --warn: #c98a00;
+  --err: #d0453a;
+  --kbd-bg: rgba(255, 255, 255, 0.16);
+  --shadow: 0 22px 48px -14px rgba(25, 20, 10, 0.32), 0 3px 10px rgba(25, 20, 10, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #2a2927;
+    --bg-hover: #353431;
+    --line: rgba(255, 255, 255, 0.08);
+    --text: #f2f0ec;
+    --muted: #9c9891;
+    --faint: #6d6a65;
+    --primary-bg: #f2f0ec;
+    --primary-text: #1d1c1a;
+    --ok: #4cc27a;
+    --warn: #e5a93a;
+    --err: #f0675b;
+    --kbd-bg: rgba(0, 0, 0, 0.1);
+    --shadow: 0 22px 48px -14px rgba(0, 0, 0, 0.6), 0 3px 10px rgba(0, 0, 0, 0.3);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: transparent;
+  font-family: var(--font);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+
+.card {
+  margin: var(--margin);
+  width: 648px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.hidden { display: none !important; }
+
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+svg { display: block; }
+
+/* ---------------------------------------------------------------- řádek */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  padding: 0 12px 0 20px;
+}
+
+.bar-icon {
+  width: 20px; height: 20px; flex: none;
+  fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linejoin: round;
+}
+
+#link {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: 400 17px/1 var(--font);
+  letter-spacing: -0.01em;
+  user-select: text;
+  -webkit-user-select: text;
+}
+#link::placeholder { color: var(--faint); }
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 8px 0 14px;
+  border-radius: 10px;
+  background: var(--primary-bg);
+  color: var(--primary-text);
+  font-size: 13.5px;
+  font-weight: 560;
+  white-space: nowrap;
+  transition: opacity .15s, transform .1s;
+}
+.btn-primary:active:not(:disabled) { transform: scale(0.97); }
+.btn-primary:disabled { opacity: 0.28; cursor: default; }
+.btn-primary kbd {
+  font: 500 11.5px/1 var(--font);
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: var(--kbd-bg);
+}
+
+.btn-icon {
+  width: 36px; height: 36px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  color: var(--muted);
+  transition: background .15s, color .15s;
+}
+.btn-icon:hover { background: var(--bg-hover); color: var(--text); }
+.btn-icon svg {
+  width: 19px; height: 19px;
+  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#link:focus-visible { outline: 0; }
+
+/* ---------------------------------------------------------------- náhled cesty */
+
+.preview {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 40px;
+  padding: 11px 20px 12px 22px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 17px;
+}
+
+.dot {
+  flex: none;
+  width: 7px; height: 7px;
+  margin: 5px 4px 0 2px;
+  border-radius: 50%;
+  background: var(--faint);
+  transition: background .2s;
+}
+.preview[data-state="ok"]      .dot { background: var(--ok); }
+.preview[data-state="warn"]    .dot { background: var(--warn); }
+.preview[data-state="error"]   .dot { background: var(--err); }
+.preview[data-state="loading"] .dot { background: var(--accent); animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+
+.preview-body { min-width: 0; flex: 1; }
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.crumbs:empty { display: none; }
+.crumb {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 0 1 auto;
+}
+.crumb.root { flex: none; }
+.crumb.last { color: var(--text); font-weight: 560; flex: 0 0 auto; max-width: 62%; }
+.sep { flex: none; padding: 0 6px; color: var(--faint); }
+
+.message { color: var(--muted); }
+.message:empty { display: none; }
+.crumbs:not(:empty) + .message { margin-top: 3px; }
+.preview[data-state="warn"]  .message { color: var(--warn); }
+.preview[data-state="error"] .message { color: var(--err); }
+
+/* ---------------------------------------------------------------- nastavení */
+
+.settings-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 56px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.settings-head h1 { margin: 0; font-size: 15px; font-weight: 620; letter-spacing: -0.01em; }
+
+.rows { padding: 6px 0; }
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 20px;
+}
+label.row { cursor: pointer; }
+.row + .row { border-top: 1px solid var(--line); }
+.row-title { font-size: 13.5px; font-weight: 560; }
+.row-desc { margin-top: 2px; font-size: 12px; color: var(--muted); }
+
+.recorder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  width: 204px;
+  flex: none;
+  height: 34px;
+  padding: 0 6px 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--bg-hover);
+  font-size: 12.5px;
+  color: var(--muted);
+  cursor: pointer;
+  outline: 0;
+}
+.recorder:hover { border-color: var(--faint); }
+.recorder.recording {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--text);
+}
+.recorder kbd {
+  font: 560 12px/1 var(--font);
+  min-width: 22px;
+  padding: 5px 6px;
+  text-align: center;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 0 var(--line);
+}
+.recorder .clear {
+  width: 20px; height: 20px;
+  margin-left: 4px;
+  display: grid; place-items: center;
+  border-radius: 6px;
+  color: var(--faint);
+  font-size: 14px; line-height: 1;
+}
+.recorder .clear:hover { background: var(--bg); color: var(--text); }
+.recorder .placeholder { padding-right: 6px; }
+
+.switch {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 38px; height: 22px;
+  margin: 0;
+  border-radius: 11px;
+  background: var(--faint);
+  position: relative;
+  cursor: pointer;
+  transition: background .2s;
+}
+.switch::after {
+  content: "";
+  position: absolute; top: 2px; left: 2px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+  transition: transform .2s;
+}
+.switch:checked { background: var(--ok); }
+.switch:checked::after { transform: translateX(16px); }
+
+.settings-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 20px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--faint);
+}
+.errors { color: var(--err); }
