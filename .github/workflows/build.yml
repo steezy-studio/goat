@@ -7,6 +7,11 @@ on:
     types: [published]
   pull_request:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Značka vydání, ke kterému přiložit instalátory (např. v3.0.0). Prázdné = jen sestavit.'
+        required: false
+        default: ''
 
 jobs:
   test:
@@ -66,7 +71,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           projectPath: app
-          tagName: ${{ github.event_name == 'release' && github.event.release.tag_name || '' }}
+          tagName: ${{ github.event.release.tag_name || inputs.tag || '' }}
           releaseName: Drive odkaz __VERSION__
           releaseBody: |
             **Mac:** stáhni `.dmg`, přetáhni aplikaci do Aplikací. Při prvním spuštění: Nastavení systému → Soukromí a zabezpečení → „Přesto otevřít“.
@@ -88,7 +93,7 @@ jobs:
   extension:
     name: Rozšíření prohlížeče
     needs: build
-    if: github.event_name == 'release'
+    if: github.event_name == 'release' || inputs.tag != ''
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -99,4 +104,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           zip -r drive-odkaz-rozsireni.zip rozsireni
-          gh release upload "${{ github.event.release.tag_name }}" drive-odkaz-rozsireni.zip --clobber --repo "${{ github.repository }}"
+          gh release upload "${{ github.event.release.tag_name || inputs.tag }}" drive-odkaz-rozsireni.zip --clobber --repo "${{ github.repository }}"
