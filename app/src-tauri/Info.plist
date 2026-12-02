@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Položka v nabídce Služby (pravý klik na odkaz / označený text) -->
+  <key>NSServices</key>
+  <array>
+    <dict>
+      <key>NSMenuItem</key>
+      <dict>
+        <key>default</key>
+        <string>GOAT: Zobrazit ve Finderu</string>
+      </dict>
+      <key>NSMessage</key>
+      <string>revealLink</string>
+      <key>NSPortName</key>
+      <string>GOAT</string>
+      <key>NSSendTypes</key>
+      <array>
+        <string>public.url</string>
+        <string>public.utf8-plain-text</string>
+        <string>NSStringPboardType</string>
+      </array>
+      <key>NSRequiredContext</key>
+      <dict/>
+    </dict>
+  </array>
+</dict>
+</plist>

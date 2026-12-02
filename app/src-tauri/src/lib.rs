@@ -1,6 +1,8 @@
 //! GOAT – otevírá odkazy na Google Drive ve Finderu / Průzkumníku. Aplikace v liště.
 
 pub mod bridge;
+#[cfg(target_os = "macos")]
+mod mac_services;
 pub mod platform;
 pub mod resolve;
 pub mod settings;
@@ -275,7 +277,11 @@ pub fn run() {
         ])
         .setup(move |app| {
             #[cfg(target_os = "macos")]
-            app.set_activation_policy(tauri::ActivationPolicy::Accessory);
+            {
+                app.set_activation_policy(tauri::ActivationPolicy::Accessory);
+                // „GOAT: Zobrazit ve Finderu“ v nabídce Služby
+                mac_services::register();
+            }
 
             let handle = app.handle().clone();
 

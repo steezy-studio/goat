@@ -7,7 +7,7 @@
 - Enter nebo **Otevřít umístění** otevře složku a soubor v ní označí.
 - Pokud je ve schránce odkaz na Drive, okno ho rovnou předvyplní.
 - V **nastavení** (ozubené kolo) si nastavíš dvě klávesové zkratky: jednu pro otevření okna a druhou, která rovnou otevře umístění odkazu ze schránky. Zapneš tam taky spouštění po přihlášení.
-- **Pravý klik na odkaz** v Chrome, Edgi, Brave nebo Arcu přidá položku „Zobrazit ve Finderu / v Průzkumníku“. Na Macu to jde i přes Služby v libovolné aplikaci.
+- **Pravý klik na odkaz** v Chrome, Edgi, Brave nebo Arcu přidá položku „Zobrazit ve Finderu / v Průzkumníku“. Na Macu se GOAT sám přidá i do nabídky Služby, takže pravý klik funguje i v Safari a dalších aplikacích.
 
 Výchozí zkratky:
 
@@ -44,17 +44,9 @@ Aplikace se od verze 3.1 jmenuje GOAT. Starou aplikaci „Drive odkaz“ odinsta
 Propojení s aplikací se nastaví samo, když aplikace aspoň jednou běží. Pokud se na ikoně rozšíření objeví červený vykřičník, spusť aplikaci a restartuj prohlížeč.
 
 ### Mac: pravý klik kdekoli (Služby)
-V aplikaci **Zkratky**:
+GOAT se při instalaci sám přidá do nabídky **Služby**. V libovolné aplikaci (Safari, Slack, Mail, Poznámky…) označ odkaz nebo na něj klikni pravým tlačítkem a zvol **Služby → GOAT: Zobrazit ve Finderu**. V Safari funguje pravý klik přímo na odkaz.
 
-1. Vytvoř novou zkratku „GOAT“.
-2. Přidej do ní akci **Spustit skript shellu** a vlož:
-   ```
-   "/Applications/GOAT.app/Contents/MacOS/goat" --reveal "$1"
-   ```
-   U „Předat vstup“ zvol **jako argumenty**.
-3. V podrobnostech zkratky zapni **Použít jako rychlou akci → Nabídka Služby**. Jako vstup nastav URL adresy a text.
-
-Pak stačí označit odkaz, kliknout pravým tlačítkem a zvolit **Služby → GOAT**.
+Pokud se položka po instalaci neukáže, spusť GOAT jednou ručně, případně ji zapni v **Nastavení systému → Klávesnice → Klávesové zkratky → Služby → Text**. Tam jí můžeš přiřadit i vlastní klávesovou zkratku.
 
 ## Co se stane v jednotlivých situacích
 
